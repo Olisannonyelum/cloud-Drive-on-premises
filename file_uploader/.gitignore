@@ -12,6 +12,13 @@
 .swiftpm/
 migrate_working_dir/
 
+# django ignore
+file_upLoad_platform/Doc_files/
+media/
+
+
+
+
 # IntelliJ related
 *.iml
 *.ipr
