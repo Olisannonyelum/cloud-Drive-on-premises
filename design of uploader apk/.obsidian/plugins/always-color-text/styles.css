@@ -1,0 +1,684 @@
+/* CRITICAL: Override CSS Variables FIRST - Use calc() to force recalculation */
+.always-color-text-highlight {
+  --text-normal: var(--highlight-color, currentColor) !important;
+  --link-color: var(--highlight-color, currentColor) !important;
+  --link-external-color: var(--highlight-color, currentColor) !important;
+  --link-unresolved-color: var(--highlight-color, currentColor) !important;
+  --link-color-hover: var(--highlight-color, currentColor) !important;
+  --link-external-color-hover: var(--highlight-color, currentColor) !important;
+  /* Use important on color to override all theme variables */
+  color: var(--highlight-color, inherit) !important;
+}
+
+/* Color .markdown-rendered code text when comment coloring is in use (reading view) */
+.markdown-rendered code {
+  color: var(--highlight-color, inherit) !important;
+}
+
+/* Settings button rows base layout */
+.entries-button-row,
+.blacklist-button-row,
+.path-button-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* Search input with left icon */
+.act-search-input {
+  padding-left: 28px !important;
+  background-color: var(--background-modifier-form-field);
+  background-repeat: no-repeat;
+  background-position: 8px center;
+  background-size: 16px 16px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg width='16' height='16' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='11' cy='11' r='7' stroke='%237a7a7a' stroke-width='2'/%3E%3Cline x1='16.5' y1='16.5' x2='21' y2='21' stroke='%237a7a7a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.act-search-container {
+  position: relative;
+}
+
+.act-search-icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  opacity: 0.7;
+  background-color: var(--text-muted);
+  -webkit-mask-size: 16px 16px;
+  mask-size: 16px 16px;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E");
+}
+
+.color-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+/* Override Obsidian's link color variables for elements with our highlights */
+.cm-line .always-color-text-highlight,
+.cm-content .always-color-text-highlight,
+.markdown-preview-view .always-color-text-highlight,
+.markdown-reading-view .always-color-text-highlight {
+  --link-color: var(--highlight-color, currentColor) !important;
+  --link-external-color: var(--highlight-color, currentColor) !important;
+  --link-unresolved-color: var(--highlight-color, currentColor) !important;
+  --link-color-hover: var(--highlight-color, currentColor) !important;
+  --link-external-color-hover: var(--highlight-color, currentColor) !important;
+  --text-normal: var(--highlight-color, currentColor) !important;
+}
+
+/* Force color inheritance on all link states */
+.cm-underline .always-color-text-highlight,
+.cm-url .always-color-text-highlight,
+.cm-link .always-color-text-highlight,
+.internal-link .always-color-text-highlight,
+.external-link .always-color-text-highlight {
+  color: var(--highlight-color, currentColor) !important;
+  text-decoration-color: var(--highlight-color, currentColor) !important;
+  --text-normal: var(--highlight-color, currentColor) !important;
+}
+
+/* Target the specific Obsidian classes that apply link colors */
+.cm-line:not(.cm-active) .cm-underline .always-color-text-highlight {
+  color: var(--highlight-color, currentColor) !important;
+}
+
+/* Additional specificity for nested link scenarios */
+a .always-color-text-highlight,
+.cm-link-text .always-color-text-highlight {
+  color: var(--highlight-color, currentColor) !important;
+  text-decoration: inherit !important;
+  border-bottom: inherit !important;
+}
+
+/* Ensure highlight styles persist through Obsidian's dynamic rendering */
+.always-color-text-highlight {
+  /* Prevent Obsidian's underline class from affecting our highlights */
+  -webkit-text-decoration-color: var(--highlight-color, currentColor) !important;
+  text-decoration-line: inherit !important;
+  text-decoration-style: inherit !important;
+  text-decoration-thickness: inherit !important;
+}
+
+/* LIVE PREVIEW MODE: Override CodeMirror 6 link styling */
+.cm-editor .cm-underline.always-color-text-highlight {
+  color: var(--highlight-color, currentColor) !important;
+  text-decoration: inherit !important;
+  -webkit-text-decoration-color: var(--highlight-color, currentColor) !important;
+  text-decoration-color: var(--highlight-color, currentColor) !important;
+  --text-normal: var(--highlight-color, currentColor) !important;
+  --link-color: var(--highlight-color, currentColor) !important;
+}
+
+.cm-editor .cm-url.always-color-text-highlight {
+  color: var(--highlight-color, currentColor) !important;
+  text-decoration: inherit !important;
+  --text-normal: var(--highlight-color, currentColor) !important;
+}
+
+.cm-editor .cm-link.always-color-text-highlight {
+  color: var(--highlight-color, currentColor) !important;
+  text-decoration: inherit !important;
+  --text-normal: var(--highlight-color, currentColor) !important;
+}
+
+.cm-editor .cm-hmd-internal-link.always-color-text-highlight {
+  color: var(--highlight-color, currentColor) !important;
+}
+
+/* Canvas embeds: ensure highlights render inside canvas nodes */
+.canvas-node .markdown-embed-content .always-color-text-highlight {
+  color: var(--highlight-color, currentColor) !important;
+  background-color: var(--highlight-background, transparent) !important;
+  text-decoration: inherit !important;
+  --text-normal: var(--highlight-color, currentColor) !important;
+}
+
+.cm-editor .cm-link-text.always-color-text-highlight {
+  color: var(--highlight-color, currentColor) !important;
+  --text-normal: var(--highlight-color, currentColor) !important;
+}
+
+/* Double specificity for maximum override */
+.cm-content .cm-underline.always-color-text-highlight,
+.cm-content .cm-url.always-color-text-highlight,
+.cm-content .cm-link.always-color-text-highlight {
+  color: var(--highlight-color, currentColor) !important;
+  text-decoration: inherit !important;
+  --text-normal: var(--highlight-color, currentColor) !important;
+}
+
+/* Target active line with specific override */
+.cm-line .always-color-text-highlight {
+  --link-color: var(--highlight-color, currentColor) !important;
+  --link-external-color: var(--highlight-color, currentColor) !important;
+  --text-normal: var(--highlight-color, currentColor) !important;
+  color: var(--highlight-color, currentColor) !important;
+}
+
+/* Fix padding/layout for color settings UI elements */
+
+/* Standardize checkbox and input styling to prevent padding inconsistencies */
+.setting-item input[type="checkbox"] {
+  margin: 0;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.setting-item input[type="text"],
+.setting-item input[type="color"],
+.setting-item select {
+  padding: 6px;
+  margin: 0;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.setting-item input[type="color"] {
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Ensure consistent spacing in color entry rows */
+.always-color-list > div,
+.text-bg-coloring-list > div,
+.text-bg-coloring-full-list > div,
+.blacklist-words-list > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+/* Ensure swatch select dropdowns have consistent padding */
+.setting-item select {
+  min-width: 140px;
+  flex: 0 0 auto;
+}
+
+/* Fix color picker and checkbox alignment */
+.setting-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Prevent checkbox from being shifted */
+.setting-item input[type="checkbox"] {
+  margin-top: 2px;
+}
+
+/* Consistent swatch select styling */
+select {
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+  color: var(--text-normal);
+  height: auto;
+  line-height: 1.5;
+}
+
+/* Fix flex alignment for row items */
+.always-color-list > div input[type="checkbox"],
+.text-bg-coloring-list > div input[type="checkbox"],
+.text-bg-coloring-full-list > div input[type="checkbox"],
+.blacklist-words-list > div input[type="checkbox"] {
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* Ensure consistent padding in input fields */
+.always-color-list > div input[type="text"],
+.text-bg-coloring-list > div input[type="text"],
+.text-bg-coloring-full-list > div input[type="text"],
+.blacklist-words-list > div input[type="text"],
+.always-color-list > div input[type="color"],
+.text-bg-coloring-list > div input[type="color"],
+.text-bg-coloring-full-list > div input[type="color"] {
+  padding: 6px;
+  margin: 0;
+  border-radius: 4px;
+  border: 1px solid var(--background-modifier-border);
+  box-sizing: border-box;
+}
+
+.entries-button-row,
+.blacklist-button-row,
+.path-button-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .color-swatch-grid {
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .entries-button-row,
+  .blacklist-button-row,
+  .path-button-row {
+    flex-direction: column;
+  }
+  .entries-button-row > button,
+  .blacklist-button-row > button,
+  .path-button-row > button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .color-swatch-grid {
+    grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  }
+  .color-picker-panel {
+    padding: 12px;
+    width: 100%;
+  }
+}
+
+/* ====== LIST AND CHECKBOX STYLING FOR READING MODE ====== */
+
+/* Style list markers (bullets/numbers) in reading mode */
+li.act-colored-list-item::marker {
+  color: var(--act-marker-color, inherit) !important;
+}
+
+/* Backup: Direct targeting of marker elements in Obsidian */
+li.act-colored-list-item .list-bullet,
+li.act-colored-list-item .list-number {
+  color: var(--act-marker-color, inherit) !important;
+}
+
+/* Markdown preview/reading view specific */
+.markdown-preview-view li.act-colored-list-item::marker {
+  color: var(--act-marker-color, inherit) !important;
+}
+
+.markdown-preview-view li.act-colored-list-item .list-bullet,
+.markdown-preview-view li.act-colored-list-item .list-number {
+  color: var(--act-marker-color, inherit) !important;
+}
+
+/* Checkbox styling in reading mode */
+li.act-colored-list-item input[type="checkbox"] {
+  accent-color: var(--act-marker-color, inherit);
+}
+
+/* Ensure colored text in list items inherits parent color */
+li.act-colored-list-item {
+  color: var(--act-marker-color, inherit);
+}
+
+/* Legacy marker styling for backward compatibility */
+li.act-color-marker::marker {
+  color: var(--act-color) !important;
+}
+
+.markdown-preview-view li.act-color-marker::marker {
+  color: var(--act-color) !important;
+}
+
+.markdown-preview-view li.act-color-marker > .list-bullet,
+.markdown-preview-view li.act-color-marker > .list-number {
+  color: var(--act-color) !important;
+}
+
+.markdown-preview-view li.act-color-marker input[type="checkbox"] {
+  accent-color: var(--act-color);
+}
+
+/* Preset Modal - Force width to override Obsidian defaults */
+.act-preset-modal {
+    --dialog-width: 1200px !important;
+    max-width: 1200px !important;
+    width: 870px !important;
+}
+
+.act-preset-modal .modal-content {
+  max-width: 1200px !important;
+  width: 800px !important;
+}
+
+.act-preset-modal .modal {
+  width: 800px !important;
+  max-width: 1200px !important;
+}
+
+.modal .act-preset-modal {
+  min-width: 800px !important;
+  width: 800px !important;
+  max-width: 1200px !important;
+}
+
+/* Highlight Styling Modal - Force width via !important */
+.act-highlight-modal {
+  --dialog-width: 900px !important;
+  max-width: 900px !important;
+  width: 900px !important;
+}
+.act-highlight-modal .modal-content {
+  max-width: 900px !important;
+}
+.modal .act-highlight-modal {
+  min-width: 980px !important;
+  width: 1100px !important;
+  max-width: 1200px !important;
+}
+
+/* ====== EDIT ENTRY MODAL STYLING ====== */
+.act-edit-entry-row1 {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.act-edit-entry-textbox {
+  flex: 3;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  background: var(--background-modifier-form-field);
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.act-edit-entry-textbox textarea {
+  width: 100%;
+  height: 40px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-normal);
+  padding: 6px;
+  box-sizing: border-box;
+}
+
+.act-edit-entry-style-select {
+  min-width: 120px;
+  max-width: 140px !important;
+}
+
+.act-edit-entry-row2 {
+  display: flex;
+  gap: 16px;
+}
+
+.act-edit-entry-preview {
+  flex: 2.5 1 0%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: 10px;
+  background: var(--background-modifier-form-field);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  min-height: 40px;
+}
+
+.act-edit-entry-pickers {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.act-edit-entry-pickers input[type="color"] {
+  flex: 1;
+  height: 40px;
+}
+
+/* ====== HIGHLIGHT STYLING MODAL CSS ====== */
+.act-highlight-top-row {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+.act-highlight-preview-wrap {
+  flex: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  padding: 12px;
+  background: var(--background-modifier-form-field);
+}
+
+.act-highlight-style-col {
+  min-width: 100px;
+}
+
+.act-highlight-style-select {
+  width: 100%;
+  min-width: 140px !important;
+  max-width: 140px !important;
+}
+
+.act-highlight-picker-row {
+  display: flex;
+  gap: 8px;
+}
+
+.act-highlight-picker-row input[type="color"] {
+  flex: 1;
+  height: 50px;
+  min-width: 60px;
+}
+
+.act-highlight-pane-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.act-highlight-pane {
+  flex: 1;
+}
+
+.act-highlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.act-highlight-grid > div:nth-child(odd) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.act-highlight-grid > div:nth-child(even) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.act-highlight-input-small {
+  width: 60px !important;
+  max-width: 60px !important;
+}
+
+.act-highlight-reset-btn {
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.act-highlight-reset-btn:hover {
+  color: var(--text-normal);
+}
+
+/* Responsive layout for narrow screens (iPad width) */
+@media (max-width: 768px) {
+  .act-highlight-pane-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .act-highlight-pane {
+    width: 100%;
+  }
+  
+  .act-highlight-grid > div:nth-child(odd) {
+    flex: 0 0 auto;
+    max-width: none;
+  }
+}
+
+/* Regex Tester Modal - Prevent responsive wrapping of rows */
+.act-regex-row-expr,
+.act-regex-row-style {
+  display: flex !important;
+  gap: 12px !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+}
+
+.act-regex-row-expr input,
+.act-regex-row-style input,
+.act-regex-row-style select {
+  flex-shrink: 0 !important;
+  min-width: auto !important;
+}
+
+.act-regex-name {
+  min-width: 140px !important;
+}
+
+/* @media (min-width: 768px) {
+  .act-regex-name {
+    max-width: 125px !important;
+    width: 125px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .act-regex-name {
+    width: 1000px !important;
+  }
+} */
+
+.always-colored-texts-header {
+    margin-top: 50px !important;
+}
+
+.prompt.act .suggestion-item.mod-complex.is-selected.act .suggestion-title span {
+    color: var(--text-normal) !important;
+}
+/* Modal action row for Always Color Text */
+.act-prompt-bottom-row {
+  display: flex;
+  gap: 8px;
+  padding: 12px 8px;
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  align-items: center;
+}
+
+/* Limit input field in modal */
+.act-limit-input {
+  width: 64px;
+  padding: 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+  z-index: 999;
+  position: relative;
+}
+
+/* Modal action buttons */
+.act-modal-action-btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Spacer for flex layout */
+.act-flex-spacer {
+  flex: 1;
+}
+
+/* Menu z-index elevation */
+.act-menu-elevated {
+  z-index: 2000;
+}
+/* Limit input fields in settings tabs */
+.act-settings-limit-input {
+  width: 64px;
+  padding: 6px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 4px;
+}
+
+.act-edit-entry-style-select {
+  flex: 1 0% !important;
+}
+
+/* Flag button styling for regex testers */
+button.mod-cta {
+  background-color: var(--interactive-accent) !important;
+  color: var(--text-on-accent) !important;
+}
+
+/* Delete all groups setting - remove border and padding */
+.act-delete-groups-setting {
+  border-top: 0 !important;
+  padding: 0 !important;
+}
+
+.act-group-row {
+  border-radius: calc(var(--button-radius) + 4px) !important;
+}
+
+.act-edit-entry-group-select {
+  min-width: 140px !important;
+  width: 140px !important;
+}
+
+.act-edit-entry-style-select {
+  min-width: 140px !important;
+}

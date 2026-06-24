@@ -1,0 +1,52 @@
+// {
+//   "editor.formatOnSave": true,
+//   "editor.formatOnType": true,
+//   "[dart]": {
+//     "editor.defaultFormatter": "Dart-Code.dart-code",
+//     "editor.formatOnSave": true,
+//     "editor.formatOnType": true
+//   },
+//   "dart.previewEmbeddedDevTools": true,
+//   "dart.previewFlutterUiGuides": true,
+//   "dart.previewFlutterUiGuidesCustomTracking": true
+// }
+{
+  "editor.formatOnSave": false,
+  "editor.formatOnType": true,
+  "[dart]": {
+    "editor.defaultFormatter": "Dart-Code.dart-code",
+    // "editor.formatOnSave": true,
+    // "editor.formatOnType": true
+  },
+  // Widget Tree & Visualization
+  "dart.previewEmbeddedDevTools": true,
+  "dart.previewFlutterUiGuides": true,
+  "dart.previewFlutterUiGuidesCustomTracking": true,
+  "dart.debugExternalLibraries": false,
+  "dart.debugSdkLibraries": false,
+  // UI Enhancements
+  "editor.bracketPairColorization.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.indentSize": 2,
+  "editor.tabSize": 2,
+  // Navigation
+  "editor.folding": true,
+  "editor.foldingHighlight": true,
+  "editor.foldingStrategy": "auto",
+  // File associations for better visualization
+  "files.associations": {
+    "*.dart": "dart"
+  },
+  "iis.configDir": "",
+  "cSpell.words": [
+    "Rfloatingactionbutton",
+    "viwes"
+  ],
+  // "python-envs.pythonProjects": [
+  //   {
+  //     "path": ".",
+  //     "envManager": "ms-python.python:venv",
+  //     "packageManager": "ms-python.python:pip"
+  //   }
+  // ]
+}

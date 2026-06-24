@@ -1,0 +1,13 @@
+{
+  "alwaysUpdateLinks": true,
+  "readableLineLength": false,
+  "rightToLeft": false,
+  "openBehavior": "",
+  "attachmentFolderPath": "Extral file",
+  "pdfExportSettings": {
+    "pageSize": "Letter",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  }
+}

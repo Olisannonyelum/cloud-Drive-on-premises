@@ -1,0 +1,1 @@
+enum DocType { file, folder }
